@@ -1,1 +1,1 @@
-# ReactComponentKit 소개
+ReactComponentKit은 iOS를 위한 라이브러리로 UIViewController를 좀 더 쉽게 만들기 위해 제작되었습니다. [React](https://reactjs.org/)라이브러리에서 컴포넌트 기반으로 화면을 구성하는 아이디어를 얻어 UIView를 컴포넌트로 만들어 iOS 앱 화면을 제작할 수 있습니다. 
