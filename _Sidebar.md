@@ -1,3 +1,3 @@
 # 튜토리얼 [시작하기]
- * Tutorials
+ * [Tutorials](https://github.com/ReactComponentKit/ReactComponentKit/wiki/Getting-Started)
  * [한국어 튜토리얼](https://github.com/ReactComponentKit/ReactComponentKit/wiki/%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0)
