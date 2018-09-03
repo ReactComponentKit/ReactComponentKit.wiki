@@ -28,3 +28,19 @@ ReactComponentKit은 UIViewController 가 각각 ViewModel을 갖고 ViewModel�
 <img src="https://raw.githubusercontent.com/ReactComponentKit/ReactComponentKit/master/art/ReactComponentKit.png" />
 </div>
 
+**(1) :** 컴포넌트는 dispatch(action:) 메서드를 사용하여 ViewModel에 사용자가 정의한 액션을 전달합니다.
+
+**(2) :** ViewModel은 전달 받은 액션을 Store에 전달합니다. beforeDispatch(action:) 메서드를 ViewModel에서 오버라이드하여 사용하면 액션을 Store에 보내기 전에 특정 작업을 수행할 수 있습니다. 예를 들면, 비동기 액션을 실행할 때 화면을 Loading화면으로 변경하는 것등을 할 수 있습니다. 실제로 적용한 코드는 [UserList](https://github.com/ReactComponentKit/UserList) 예제에서 찾을 수 있습니다.
+
+**(3) :** Store는 현재 상태를 Middleware로 보냅니다. Store의 Redux pipeline에 등록한 여러 리덕스는 등록한 순서대로 순차적으로 실행됩니다. Middleware에서 필요시 현재 상태를 변경하여 새로운 Mutalbe State를 Reducer로 전달합니다. 
+
+Redux pipeline에 등록한 Reducer는 RxSwift의 ConcurrentQueue에서 Concurrent하게 실행됩니다. Reducer에서 API 요청을 하는 등의 작업을 할 수 있습니다.
+
+Reducer를 거친 상태는 Postware로 전달됩니다. Postware는 ReactComponentKit에만 있는 개념으로 상태에서 특정 값을 디스크에 캐쉬하거나 모델을 컬렉션뷰나 테이블뷰를 위한 섹션 모델 변경 작업을 할 때 사용할 수 있습니다.
+
+Store의 Redux pipline은 모두 Background thread에서 실행됩니다. 
+**(4) :** Redux pipeline을 거친 새로운 상태인 New State는 Store로 전달됩니다.
+
+**(5) :** Store는 곧 바로 New State를 ViewModel로 전달됩니다. 이 곳에서 컴포넌트에 상태를 다시 전달할 수 있습니다. 컴포넌트에 상태를 다시 전달하는 작업은 자동으로 이뤄지지 않습니다. 반드시 프로그래머가 직접 처리해줘야 합니다. 그 이유는 단순한 UIView 컴포넌트와 컬렉션뷰나 테이블뷰에 포함된 컴포넌트에 상태를 전달하는 방법을 서로 달리 해야 하기 때문입니다. 더 자세한 얘기는 별도 장에서 다루겠습니다.
+
+**(6) :** 프로그래머가 정한 방식으로 컴포넌트에 새로운 상태가 전달됩니다. 새로운 상태를 전달받은 컴포넌트는 UIView 다시 그리는 것과 같이 적절하게 반응합니다.
