@@ -39,6 +39,7 @@ Redux pipeline에 등록한 Reducer는 RxSwift의 ConcurrentQueue에서 Concurre
 Reducer를 거친 상태는 Postware로 전달됩니다. Postware는 ReactComponentKit에만 있는 개념으로 상태에서 특정 값을 디스크에 캐쉬하거나 모델을 컬렉션뷰나 테이블뷰를 위한 섹션 모델 변경 작업을 할 때 사용할 수 있습니다.
 
 Store의 Redux pipline은 모두 Background thread에서 실행됩니다. 
+
 **(4) :** Redux pipeline을 거친 새로운 상태인 New State는 Store로 전달됩니다.
 
 **(5) :** Store는 곧 바로 New State를 ViewModel로 전달됩니다. 이 곳에서 컴포넌트에 상태를 다시 전달할 수 있습니다. 컴포넌트에 상태를 다시 전달하는 작업은 자동으로 이뤄지지 않습니다. 반드시 프로그래머가 직접 처리해줘야 합니다. 그 이유는 단순한 UIView 컴포넌트와 컬렉션뷰나 테이블뷰에 포함된 컴포넌트에 상태를 전달하는 방법을 서로 달리 해야 하기 때문입니다. 더 자세한 얘기는 별도 장에서 다루겠습니다.
