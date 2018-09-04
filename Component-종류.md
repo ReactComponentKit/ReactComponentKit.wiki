@@ -61,7 +61,7 @@ UITableViewComponent는 UITableView를 포함하고 있는 UIViewComponent입니
 
 UICollectionViewComponent도 UICollectionView를 포함하고 있는 UIViewComponent입니다. UICollectionViewAdapter에서 CollectionView의 Delegate와 DataSource를 위임합니다. UICollectionViewAdapter를 상속하여 원하는 기능을 추가로 위임할 수 있습니다. CollectionViewComponentCell이 내부에서 UIViewComponent를 담아 사용하기 때문에 이전에 만든 여러 컴포넌트를 CollectionView에도 그대로 사용할 수 있습니다. 
 
-다만 UITableViewComponent나 UICollectionViewComponent 에 쓰이는 컴포넌트는 신규 상태를 `on(state:)`로 전달받지 않습니다. 그 대신 컬렉션뷰가 셀을 핸들링하는 방식에 따라 셀이 만들어지거나 재사용될 때 상태가 전달됩니다. 
+다만 UITableViewComponent나 UICollectionViewComponent 에 쓰이는 컴포넌트는 신규 상태를 `on(state:)`로 전달받지 않습니다. 그 대신 컬렉션뷰가 셀을 핸들링하는 방식에 따라 셀이 만들어지거나 재사용될 때 상태가 전달됩니다. 아래는 [EmojiCollection](https://github.com/ReactComponentKit/EmojiCollection)에서 제작한 EmojiBoxComponent입니다. 
 
 ```swift
 import ReactComponentKit
@@ -90,6 +90,23 @@ class EmojiBoxComponent: UIViewComponent {
     }
     
 }
+```
+
+`on(state:)` 대신에 `configure<Item>(item:)`를 통해 상태값을 전달 받습니다. 만약 Raw UIView에서도 컴포넌트로 쓰이고 TableView나 CollectionView에도 동시에 사용되는 컴포넌트를 제가할 경우에는 두 개 메서드룰 모두 구현해야 합니다. 아래처럼 컴포넌트에 쓰일 실제적인 상태를 Item에 담는 것이 좋습니다. 그리고 컴포넌트에 상태를 반영하는 함수는 하나로 만드는 것이 좋습니다.
+
+```swift
+    ...
+    override func on(state: [String : State]?) {
+        guard let emoji = state?["emoji"] as? String else { return }
+        apply(emoji: emoji)
+    }
+    override func configure<Item>(item: Item) {
+        guard let emojiModel = item as? EmojiBoxModel else { return }
+        apply(emoji: emojiModel.emoji)
+    }
+    private func apply(emoji: String) {
+        label.text = emoji
+    }
 ```
 
 자세한 내용은 추후에 예제를 만들면서 다루겠습니다.
