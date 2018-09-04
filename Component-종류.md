@@ -52,7 +52,49 @@ class CountLabelComponent: UIViewComponent {
 UILabel인 자식뷰를 배치하고 `on(state:)` 메서드를 통해 새로운 상태를 전달 받는 것을 확인할 수 있습니다. 다양한 컴포넌트를 만드는 방법은 차후에 예제를 만드는 튜토리얼에서 다루겠습니다.
 
 ## UITableViewComponent
+![](https://raw.githubusercontent.com/ReactComponentKit/ReactComponentKit/master/art/UITableViewComponent.png)
+
+UITableViewComponent는 UITableView를 포함하고 있는 UIViewComponent입니다. UITableViewAdapter에서 TableView의 Delegate와 DataSource를 위임합니다. UITableViewAdapter를 상속하여 원하는 기능을 추가로 위임할 수 있습니다. TableViewComponentCell이 내부에서 UIViewComponent를 담아 사용하기 때문에 이전에 만든 여러 컴포넌트를 TableView에도 그대로 사용할 수 있습니다. 
 
 ## UICollectionViewComponent
+![](https://raw.githubusercontent.com/ReactComponentKit/ReactComponentKit/master/art/UICollectionViewComponent.png)
+
+UICollectionViewComponent도 UICollectionView를 포함하고 있는 UIViewComponent입니다. UICollectionViewAdapter에서 CollectionView의 Delegate와 DataSource를 위임합니다. UICollectionViewAdapter를 상속하여 원하는 기능을 추가로 위임할 수 있습니다. CollectionViewComponentCell이 내부에서 UIViewComponent를 담아 사용하기 때문에 이전에 만든 여러 컴포넌트를 CollectionView에도 그대로 사용할 수 있습니다. 
+
+다만 UITableViewComponent나 UICollectionViewComponent 에 쓰이는 컴포넌트는 신규 상태를 `on(state:)`로 전달받지 않습니다. 그 대신 컬렉션뷰가 셀을 핸들링하는 방식에 따라 셀이 만들어지거나 재사용될 때 상태가 전달됩니다. 
+
+```swift
+import ReactComponentKit
+
+class EmojiBoxComponent: UIViewComponent {
+    
+    private var label: UILabel = {
+        let label = UILabel(frame: .zero)
+        label.layer.cornerRadius = 14
+        label.clipsToBounds = true
+        label.backgroundColor = UIColor.darkGray
+        label.textAlignment = .center
+        return label
+    }()
+    
+    override func setupView() {
+        addSubview(label)
+        label.snp.makeConstraints { (make) in
+            make.edges.equalToSuperview()
+        }
+    }
+    
+    override func configure<Item>(item: Item) {
+        guard let emojiModel = item as? EmojiBoxModel else { return }
+        label.text = emojiModel.emoji
+    }
+    
+}
+```
+
+자세한 내용은 추후에 예제를 만들면서 다루겠습니다.
 
 ## UIViewControllerComponent
+![](https://raw.githubusercontent.com/ReactComponentKit/ReactComponentKit/master/art/UIViewControllerComponent.png)
+
+![](https://raw.githubusercontent.com/ReactComponentKit/ReactComponentKit/master/art/UIViewControllerComponent2.png)
