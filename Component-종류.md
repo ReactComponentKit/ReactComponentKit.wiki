@@ -120,3 +120,105 @@ ReactComponentKit은 UIViewController도 컨테이너 컴포넌트로 정의합�
 ![](https://raw.githubusercontent.com/ReactComponentKit/ReactComponentKit/master/art/UIViewControllerComponent2.png)
 
 가장 간단한 쓰임새는 복잡한 화면을 레이어로 나누어 구성할 때 사용할 수 있습니다. 또는 UIViewControllerComponent의 뷰는 배경색이 투명이기 때문에 복잡한 로직을 나눌 때에도 사용할 수 있습니다.(안드로이드의 Fragment 쓰임새와 비슷합니다) 예를 들어, DataController를 만들거나 시스템으로부터 전달되는 Notification만을 전달받고 처리하는 SystemNotificationController 등을 컴포넌트로 만들어 필요할 때마다 UIViewController에 추가해 사용할 수 있습니다.
+
+아래는 [UserList]() 예제에서 데이터를 로딩할 때와 오류가 발생했을 때 보여줄 화면을 UIViewControllerComponent로 구현해본 코드입니다.
+
+```swift
+import UIKit
+import SnapKit
+import ReactComponentKit
+import MaterialActivityIndicator
+
+class LoadingComponent: UIViewControllerComponent {
+    private lazy var indicator: MaterialActivityIndicatorView = {
+        let view = MaterialActivityIndicatorView()
+        return view
+    }()
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .white
+        view.addSubview(indicator)
+        indicator.snp.makeConstraints { (make) in
+            make.center.equalToSuperview()
+        }
+        indicator.startAnimating()
+    }
+}
+```
+
+```swift
+import UIKit
+import RxSwift
+import RxCocoa
+import SnapKit
+import ReactComponentKit
+import FontAwesome_swift
+
+class ErrorComponent: UIViewControllerComponent {
+    
+    private let disposeBag = DisposeBag()
+    
+    private lazy var errorLabel: UILabel = {
+        let label = UILabel(frame: .zero)
+        label.font = UIFont.fontAwesome(ofSize: 100, style: .solid)
+        label.text = String.fontAwesomeIcon(name: .grinBeamSweat)
+        return label
+    }()
+    
+    
+    private lazy var loadingButton: ButtonComponent = {
+        let button = ButtonComponent(token: self.token, canOnlyDispatchAction: true)
+        button.title = "RELOADING"
+        button.layer.cornerRadius = 8
+        button.backgroundColor = .white
+        button.layer.borderColor = UIColor.red.cgColor
+        button.layer.borderWidth = 1
+        return button
+    }()
+    
+    
+    override func viewDidLoad() {
+        view.backgroundColor = .white
+        view.addSubview(errorLabel)
+        view.addSubview(loadingButton)
+        
+        errorLabel.snp.makeConstraints { (make) in
+            make.center.equalToSuperview()
+        }
+        
+        loadingButton.snp.makeConstraints { (make) in
+            make.top.equalTo(errorLabel.snp.bottom).offset(16)
+            make.width.equalTo(120)
+            make.height.equalTo(48)
+            make.centerX.equalToSuperview()
+        }
+        
+        loadingButton.action = { (sender) in
+            sender.dispatch(action: LoadUsersAction())
+        }
+    }
+}
+```
+
+Root UIViewController에서 필요에 따라 각 컴포넌트를 추가하여 사용합니다.
+
+```swift
+func applyViewState(viewState: ViewState) {
+        
+    UIApplication.shared.isNetworkActivityIndicatorVisible = false
+    errorComponent.removeFromSuperViewController()
+    loadingComponent.removeFromSuperViewController()
+        
+    switch viewState {
+    case .loading:
+        self.add(viewController: loadingComponent)
+    case .list:
+        break
+    case .requesting:
+        UIApplication.shared.isNetworkActivityIndicatorVisible = true
+    case .error:
+        self.add(viewController: errorComponent)
+    }
+}
+```
