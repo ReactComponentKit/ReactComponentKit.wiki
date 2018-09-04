@@ -9,4 +9,4 @@
  * [State 정의와 전달](https://github.com/ReactComponentKit/ReactComponentKit/wiki/State-%EC%A0%95%EC%9D%98%EC%99%80-%EC%A0%84%EB%8B%AC)
  * [Redux 파이프라인](https://github.com/ReactComponentKit/ReactComponentKit/wiki/Redux-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8)
 
-##### Counter 만들기
+#### Counter 만들기
