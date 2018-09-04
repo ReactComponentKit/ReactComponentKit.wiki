@@ -107,11 +107,14 @@ class EmojiBoxComponent: UIViewComponent {
     private func apply(emoji: String) {
         label.text = emoji
     }
+    ...
 ```
 
 자세한 내용은 추후에 예제를 만들면서 다루겠습니다.
 
 ## UIViewControllerComponent
 ![](https://raw.githubusercontent.com/ReactComponentKit/ReactComponentKit/master/art/UIViewControllerComponent.png)
+
+ReactComponentKit은 UIViewController도 컨테이너 컴포넌트로 정의합니다. 
 
 ![](https://raw.githubusercontent.com/ReactComponentKit/ReactComponentKit/master/art/UIViewControllerComponent2.png)
