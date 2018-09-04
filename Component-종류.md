@@ -121,7 +121,7 @@ ReactComponentKit은 UIViewController도 컨테이너 컴포넌트로 정의합�
 
 가장 간단한 쓰임새는 복잡한 화면을 레이어로 나누어 구성할 때 사용할 수 있습니다. 또는 UIViewControllerComponent의 뷰는 배경색이 투명이기 때문에 복잡한 로직을 나눌 때에도 사용할 수 있습니다.(안드로이드의 Fragment 쓰임새와 비슷합니다) 예를 들어, DataController를 만들거나 시스템으로부터 전달되는 Notification만을 전달받고 처리하는 SystemNotificationController 등을 컴포넌트로 만들어 필요할 때마다 UIViewController에 추가해 사용할 수 있습니다.
 
-아래는 [UserList]() 예제에서 데이터를 로딩할 때와 오류가 발생했을 때 보여줄 화면을 UIViewControllerComponent로 구현해본 코드입니다.
+아래는 [UserList](https://github.com/ReactComponentKit/UserList) 예제에서 데이터를 로딩할 때와 오류가 발생했을 때 보여줄 화면을 UIViewControllerComponent로 구현해본 코드입니다.
 
 ```swift
 import UIKit
