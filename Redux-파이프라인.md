@@ -6,7 +6,7 @@ Redux 파이프라인은 현재 상태와 액션이 입력되면 새로운 상�
 
 ```swift
 func redux(state: State, action: Action) -> State {
-	...
+    ...
 }
 ```
 
@@ -36,10 +36,12 @@ ReactComponentKit은 현재 상태와 액션을 바탕으로 새로운 상태를
 
 ```swift
 func redux(state: State, action: Action) -> State {
-	var mutableState1 = do(with: (state, action), sequentially: [midleware1, midleware2, ...])
-	var mutableState2 = do(with: (mutableState1, action), concurrently: [reducer1, reducer2, ...])
-	var newState = do(with: (mutableState2, action), sequentially: [postware1, postware2, ...])
-	return newState 
+    var mutableState1 = do(with: (state, action), sequentially: [midleware1, midleware2, ...])
+    var mutableState2 = do(with: (mutableState1, action), concurrently: [reducer1, reducer2, ...])
+    var newState = do(with: (mutableState2, action), sequentially: [postware1, postware2, ...])
+    return newState 
 }
 ```
+
+
 
