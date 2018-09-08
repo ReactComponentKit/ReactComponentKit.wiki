@@ -40,7 +40,7 @@ class IncrementButtonComponent: UIViewComponent {
 }
 ```
 
-좀 더 범용적인 ButtonComponent를 만들 때는 액션을 ButtonComponent를 사용하는 쪽에서 직접 보낼 수 있게 해주는 것이 더 좋은 설계입니다. 이를 위해서 ButtonAction 타입을 정의합니다. 좀 더 범용적으로 ComponentAction으로 지어도 될 것 같습니다. 하지만 여기서는 ButtonAction으로 만들어 보겠습니다.
+좀 더 범용적인 ButtonComponent를 만들 때는 ButtonComponent를 사용하는 쪽에서 직접 액션을 보낼 수 있는게 더 나을 것 같습니다. 이를 위해서 ButtonAction 타입을 정의합니다. 좀 더 범용적으로 ComponentAction으로 지어도 될 것 같습니다. 하지만 여기서는 ButtonAction으로 만들어 보겠습니다.
 
 ```swift
 typealias ButtonAction = (ButtonComponent) -> Swift.Void
