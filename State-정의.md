@@ -4,11 +4,11 @@ ReactComponentKit의 상태는 [String:Any] 타입 딕셔너리입니다. 서로
 
 ```
 let state = [
-	"items": [],
-	"images": [],
-	"users": [],
-	"currentIndex": 0
-	...
+    "items": [],
+    "images": [],
+    "users": [],
+    "currentIndex": 0
+    ...
 ]
 ```
 
