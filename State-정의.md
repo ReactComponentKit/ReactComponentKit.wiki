@@ -53,7 +53,7 @@ class UserListViewModel: RootViewModelType {
 }
 ``` 
 
-위처럼 Redux 파이프라인을 구성할 수 있습니다. 물론 초기 상태에 아무런 값도 없어도 됩니다. 
+위처럼 Redux 파이프라인을 구성할 수 있습니다. 물론 초기 상태에 아무런 값이 없어도 됩니다. 
 
 ```swift
 class UserListViewModel: RootViewModelType {
