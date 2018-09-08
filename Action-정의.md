@@ -2,7 +2,7 @@ Action은 Redux 파이프라인을 가동시키는 트리거입니다. ReactComp
 
 아래처럼 액션을 정의합니다.
 
-```swfit
+```swift
 import Foundation
 import BKRedux
 
