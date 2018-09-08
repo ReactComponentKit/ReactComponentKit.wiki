@@ -2,7 +2,7 @@ ReactComponentKit의 상태는 [String:Any] 타입 딕셔너리입니다. 서로
 
 아래처럼 상태를 정의할 수 있습니다.
 
-```
+```swift
 let state = [
     "items": [],
     "images": [],
