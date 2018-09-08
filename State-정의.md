@@ -53,7 +53,19 @@ class UserListViewModel: RootViewModelType {
 }
 ``` 
 
-위처럼 Redux 파이프라인을 구성할 수 있습니다. 물론 초기 상태에 아무런 값이 없어도 됩니다. 
+위처럼 Redux 파이프라인을 구성할 수 있습니다. 위 코드에서 리듀서를 등록한 코드의 의미는 itemsReducer가 items 상태를 처리하는 리듀서임을 뜻합니다.
+
+```swift
+...
+reducers: [
+    "items": itemsReducer,
+    "images": imagesReducer,            
+    "users": usersReducer
+    ],
+...
+```
+
+따라서 아래처럼 초기 상태에 아무런 값이 없어도 됩니다. 각 리듀서가 자신이 맞는 상태를 처리하고 새로운 상태를 생성하기 때문입니다.
 
 ```swift
 class UserListViewModel: RootViewModelType {
