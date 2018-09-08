@@ -18,6 +18,7 @@
    * [State 정의](https://github.com/ReactComponentKit/ReactComponentKit/wiki/State-%EC%A0%95%EC%9D%98)
    * [Action 정의](https://github.com/ReactComponentKit/ReactComponentKit/wiki/Action-%EC%A0%95%EC%9D%98)
    * [Action 전달](https://github.com/ReactComponentKit/ReactComponentKit/wiki/Action-%EC%A0%84%EB%8B%AC)
+   * [Middleware 정의](https://github.com/ReactComponentKit/ReactComponentKit/wiki/Middleware-%EC%A0%95%EC%9D%98)
 ## Counter 만들기
 
 ## EmojiCollection 만들기
