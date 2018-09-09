@@ -196,7 +196,7 @@ func usersReducer(name: String, state: State?) -> (Action) -> Observable<Reducer
 }
 ```
 
-위 코드에서 `UserServiceProvider`는 Moya를 사용해 정의한 EndPoint입니다. 
+위 코드에서 `UserServiceProvider`는 Moya를 사용해 정의한 EndPoint Provider를 RxSwift로 한번 감싼 객체입니다. 
 
 ```swift
 import Moya
