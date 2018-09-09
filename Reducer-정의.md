@@ -2,7 +2,7 @@ Reducer(이하 리듀서)는 상태와 액션을 받아 새로운 상태를 생�
 
 ```swift
 state = [
-	"users": [User]()
+    "users": [User]()
 ]
 ```
 
@@ -10,7 +10,7 @@ state = [
 
 ```swift
 reducers = [
-	"users": userReducer
+    "users": userReducer
 ]
 ```
 
