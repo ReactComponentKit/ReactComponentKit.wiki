@@ -24,8 +24,9 @@
  * [State 전달](https://github.com/ReactComponentKit/ReactComponentKit/wiki/State-%EC%A0%84%EB%8B%AC)
  * [Component 정의](https://github.com/ReactComponentKit/ReactComponentKit/wiki/Component-%EC%A0%95%EC%9D%98)
  * [SectionModel 소개](https://github.com/ReactComponentKit/ReactComponentKit/wiki/SectionModel-%EC%86%8C%EA%B0%9C)
-## Counter 만들기
 
+## Counter 만들기
+ * [Counter 소개](https://github.com/ReactComponentKit/ReactComponentKit/wiki/Counter-%EC%86%8C%EA%B0%9C)
 ## EmojiCollection 만들기
 
 ## UserList 만들기
