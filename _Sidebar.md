@@ -22,6 +22,7 @@
    * [Reducer 정의](https://github.com/ReactComponentKit/ReactComponentKit/wiki/Reducer-%EC%A0%95%EC%9D%98)
    * [Postware 정의](https://github.com/ReactComponentKit/ReactComponentKit/wiki/Postware-%EC%A0%95%EC%9D%98)
  * [State 전달](https://github.com/ReactComponentKit/ReactComponentKit/wiki/State-%EC%A0%84%EB%8B%AC)
+ * [Component 정의](https://github.com/ReactComponentKit/ReactComponentKit/wiki/Component-%EC%A0%95%EC%9D%98)
 ## Counter 만들기
 
 ## EmojiCollection 만들기
