@@ -18,8 +18,8 @@ RootViewModelType은 상태를 컴포넌트로 전달할 수 있는 이벤트버
 
 ```swift
 override func on(newState: [String : State]?) {
-	// 컴포넌트에게 새로운 상태를 전달함
-	eventBus.post(event: .on(state: newState))
+    // 컴포넌트에게 새로운 상태를 전달함
+    eventBus.post(event: .on(state: newState))
 }
 ```
 
