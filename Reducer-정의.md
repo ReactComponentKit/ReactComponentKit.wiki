@@ -1,1 +1,299 @@
-*
+Reducer(이하 리듀서)는 상태와 액션을 받아 새로운 상태를 생성해 내는 순수함수입니다. ReactComponentKit에서 리듀서는 상태 집합에 정의 된 특정 상태를 특정 리듀서가 전담하여 처리하고 업데이트합니다. 만약 초기 상태가 없을 경우에는 새로운 상태를 만들기도 합니다.
+
+```swift
+state = [
+	"users": [User]()
+]
+```
+
+위처럼 상태집합 state에 `users`라는 상태가 있을 때 usersReducer를 만들어 `users`상태를 전담하도록 만듭니다.
+
+```swift
+reducers = [
+	"users": userReducer
+]
+```
+
+위 내용을 Redux 파이프라인에서 아래와 같이 설정합니다. 
+
+```swift
+class UserListViewModel: RootViewModelType {
+        
+    override init() {
+        super.init()
+        
+        store.set(
+            state: [
+                "users": [User]()
+            ],
+            reducers: [
+                "users": usersReducer
+            ],
+            postwares: [
+                logToConsole,
+                makeUserListSectionModel
+            ])
+    }
+    ...
+}
+```
+
+만약 `items`라는 상태가 있고 itemsReducer 에서 API를 호출하여 상태를 업데이트한다고 할 때, 처음에는 items 상태가 없을 수도 있습니다. 이 때는 아래처럼 정의해도 됩니다.
+
+```swift
+
+```swift
+class UserListViewModel: RootViewModelType {
+        
+    override init() {
+        super.init()
+        
+        store.set(
+            state: [
+                "users": [User]()
+            ],
+            reducers: [
+                "users": usersReducer,
+                "items": itemsReducer
+            ],
+            postwares: [
+                logToConsole,
+                makeUserListSectionModel
+            ])
+    }
+    ...
+}
+```
+
+state 상태집합에 `items` 상태는 정의되지 않았지만 reducers 집합에 정의한 `"items": itemsReducer`에 의해 itemsReducer를 거치면 state 상태집합에 `items`상태가 생성됩니다. 물론 itemsReducer 실행 도중에 오류가 생기거나 특정 조건이 되어서 items상태가 만들어지지 않을 수도 있습니다.
+
+#### Reduer 시그니처
+
+ReactComponentKit에서 Reducer는 조금 복잡한 시그니처를 가지고 있습니다.
+
+```swift
+public typealias Reducer = (String, State?) -> (Action) -> Observable<ReducerResult>
+``` 
+
+위 시그니처에서 `(String, State?)`는 상태 이름과 현재 상태를 의미합니다. 앞에서 `users` 상태를 대입해 보면 `("users", [])` 가 됩니다.
+
+그 다음 `(Action) -> Observable<ReducerResult>`를 반환합니다. 액션을 받아 `Observable<ReducerResult>`를 반환하는 람다입니다.
+
+`ReducerResult`는 상태 이름과 결과 상태를 담는 구조체입니다. 
+
+```swift
+public struct ReducerResult {
+    public let name: String
+    public let result: State?
+}
+```
+
+`(Action) -> Observable<ReducerResult>` 람다에서 액션에 따라 상태를 변경하거나 생성해서 ReducerResult에 담아 Observable 모나드로 넘겨줍니다.
+
+다시 리듀서 시그니처를 보겠습니다.
+
+```swift
+public typealias Reducer = (String, State?) -> (Action) -> Observable<ReducerResult>
+``` 
+
+커링을 사용하여 위처럼 리듀서 시그니처를 정의한 이유는 ReactComponentKit에서 리듀서가 ConcurrentQueue에서 동시적으로 실행되기 때문입니다. 커링을 사용하여 각 리듀서 결과를 지연 연산(lazy evaluation)을 통해 얻고 하나의 state집합으로 통합하는 것입니다. 하나의 상태집합으로 통합할 때, 키 이름이 필요하여 `ReducerResult`가 필요하게 된 것입니다.
+
+#### Reducer 정의하기
+
+리듀서는 아래와 같이 정의합니다.
+
+```swift
+import Foundation
+import RxSwift
+
+func countReducer(name: String, state: State?) -> (Action) -> Observable<ReducerResult> {
+    return { action in
+        guard let prevState = state as? Int else { return Observable.just(ReducerResult(name: name, result: 0)) }
+        
+        switch action {
+        case let increaseAction as IncreaseAction:
+            return Observable.just(ReducerResult(name: name, result: prevState + increaseAction.payload))
+        case let decreaseAction as DecreaseAction:
+            return Observable.just(ReducerResult(name: name, result: prevState + decreaseAction.payload))
+        default:
+            return Observable.just(ReducerResult(name: name, result: prevState))
+        }
+    }
+```
+
+action을 받아 처리하는 람다를 반환하는게 전부입니다.
+
+API를 호출하여 비동기 액션을 수행하는 리듀서를 살펴보겠습니다. [UserList](https://github.com/ReactComponentKit/UserList/blob/master/UserListApp/UserListApp/Reducer/UsersReducer.swift) 예제에 있는 리듀서입니다.
+
+```swift
+import BKRedux
+import RxSwift
+
+func usersReducer(name: String, state: State?) -> (Action) -> Observable<ReducerResult> {
+    return { (action) in
+        guard let users = state as? [User] else { return Observable.just(ReducerResult(name: name, result: [])) }
+        
+        switch action {
+        case is LoadUsersAction:
+            return UserServiceProvider
+                .loadUsers()
+                .map({ (users) -> ReducerResult in
+                    return ReducerResult(name: name, result: users)
+                })
+                .asObservable()
+        case let deleteUserAction as DeleteUserAction:
+            return UserServiceProvider
+                .deleteUser(user: deleteUserAction.user)
+                .map({ (user) -> ReducerResult in
+                    var newUsers = users
+                    let index = newUsers.index(where: { (userItem) -> Bool in
+                        return userItem.id == user.id
+                    })
+                    
+                    if let index = index {
+                        newUsers.remove(at: index)
+                    }
+                    
+                    return ReducerResult(name: name, result: newUsers)
+                })
+                .asObservable()
+        case let updateUserAction as UpdateUserAction:
+            return UserServiceProvider
+                .updateUser(user: updateUserAction.user)
+                .map({ (user: User?) -> ReducerResult in
+                    guard let user = user else { return ReducerResult(name: name, result: users) }
+                    
+                    var newUsers = users
+                    let index = newUsers.index(where: { (userItem) -> Bool in
+                        return userItem.id == user.id
+                    })
+                    
+                    if let index = index {
+                        newUsers[index] = user
+                    }
+                    
+                    return ReducerResult(name: name, result: newUsers)
+                })
+                .asObservable()
+        case let addNewUserAction as AddNewUserAction:
+            return UserServiceProvider
+                .addNewUser(user: addNewUserAction.user)
+                .map({ (newUser) -> ReducerResult in
+                    
+                    var newUsers = users
+                    newUsers.insert(newUser, at: 0)
+                    
+                    return ReducerResult(name: name, result: newUsers)
+                })
+                .asObservable()
+                
+        default:
+            break
+        }
+        
+        return Observable.just(ReducerResult(name: name, result: []))
+    }
+}
+```
+
+위 코드에서 `UserServiceProvider`는 Moya를 사용해 정의한 EndPoint입니다. 
+
+```swift
+import Moya
+import RxSwift
+import RxCocoa
+
+enum UserServiceProvider {
+    static private let provider = MoyaProvider<UserService>()
+    
+    static func loadUsers() -> Single<[User]> {
+        return Single.create(subscribe: { (single) -> Disposable in
+            
+            let cancellable = provider.request(.loadUsers) { (result) in
+                switch result {
+                case let .success(response):
+                    let users = try? response.map([User].self)
+                    single(.success(users ?? []))
+                case let .failure(error):
+                    single(.error(error))
+                }
+            }
+            
+            return Disposables.create {
+                if cancellable.isCancelled == false {
+                    cancellable.cancel()
+                }
+            }
+        })
+    }
+    
+    static func deleteUser(user: User) -> Single<User> {
+        return Single.create(subscribe: { (single) -> Disposable in
+            let cancellable = provider.request(.delete(user: user)) { (result) in
+                switch result {
+                case .success(_):
+                    single(.success(user))
+                case let .failure(error):
+                    single(.error(error))
+                }
+            }
+            
+            return Disposables.create {
+                if cancellable.isCancelled == false {
+                    cancellable.cancel()
+                }
+            }
+        })
+    }
+    
+    static func updateUser(user: User) -> Single<User?> {
+        return Single.create(subscribe: { (single) -> Disposable in
+            
+            let newUser = User(id: user.id, name: "\(user.name)😋", username: user.username,
+                               email: user.email,
+                               phone: user.phone)
+            
+            let cancellable = provider.request(.update(user: newUser)) { (result) in
+                switch result {
+                case let .success(response):
+                    let updatedUser = try? response.map(User.self)
+                    single(.success(updatedUser))
+                case let .failure(error):
+                    single(.error(error))
+                }
+            }
+            
+            return Disposables.create {
+                if cancellable.isCancelled == false {
+                    cancellable.cancel()
+                }
+            }
+        })
+    }
+    
+    static func addNewUser(user: User) -> Single<User> {
+        return Single.create(subscribe: { (single) -> Disposable in
+            
+            let cancellable = provider.request(.create(user: user)) { (result) in
+                switch result {
+                case let .success(response):
+                    let newUser = try? response.map(User.self)
+                    single(.success(newUser ?? user))
+                case let .failure(error):
+                    single(.error(error))
+                }
+            }
+            
+            return Disposables.create {
+                if cancellable.isCancelled == false {
+                    cancellable.cancel()
+                }
+            }
+        })
+    }
+}
+```
+
+`참고` [UserServiceProvider.swift](https://github.com/ReactComponentKit/UserList/blob/master/UserListApp/UserListApp/APIService/UserServiceProvider.swift)와 [UserService.swift](https://github.com/ReactComponentKit/UserList/blob/master/UserListApp/UserListApp/APIService/UserService.swift)
+
+RxSwift를 사용하여 아주 쉽게 비동기 액션을 수행할 수 있습니다. 꼭 Moya를 사용해야 하는 것은 아닙니다. [UserServiceProvider.swift](https://github.com/ReactComponentKit/UserList/blob/master/UserListApp/UserListApp/APIService/UserServiceProvider.swift) 처럼 API를 RxSwift로 한번 감싸는 것을 만들기만 하면 됩니다.
