@@ -1,5 +1,5 @@
- * Welcome to the `ReactComponentKit wiki`!
- * It provides the tutorials to use ReactComponentKit.
+ * Welcome to the `ReactComponentKit Wiki!`
+ * We provide you the tutorials for using ReactComponentKit ;)
 
 ***
 
