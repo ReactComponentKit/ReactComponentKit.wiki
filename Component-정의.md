@@ -304,3 +304,5 @@ class UserListViewController: UIViewController {
 ```
 
 viewState에 맞게 UIViewControllerComponent를 추가하여 화면에 보여주거나 제거합니다.
+
+UIViewControllerComponent를 꼭 View를 보여주기 위해 사용할 필요는 없습니다. 외부 시스템에서 전달되는 Notification을 전담하는 컴포넌트처럼 특정 로직을 담당하는 컴포넌트로 만들 수 있습니다. 마치 안드로이드에서 레이아웃파일 없이 Fragment를 사용하는 것과 동일합니다.
