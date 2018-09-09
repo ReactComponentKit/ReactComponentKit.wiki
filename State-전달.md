@@ -105,7 +105,7 @@ extension UserListViewController {
 }
 ```
 
-UITableViewComponent에 등록된 `UserCardComponent`가 생성되거나 재사용될 때 아래의 congure(item:) 메서드가 호출됩니다.
+UITableViewComponent에 등록된 `UserCardComponent`가 생성되거나 재사용될 때 아래의 configure(item:) 메서드가 호출됩니다.
 
 ```swift
 import UIKit
