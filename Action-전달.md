@@ -137,7 +137,7 @@ class UserCardComponent: UIViewComponent {
 
 ButtonComponent를 사용하는 UserCardComponent에서 ButtonComponent의 action을 정의해 자신에게 맞는 Action을 전달합니다. 
 
-#### beforeDispatch(action:)와 VoidAction
+#### beforeDispatch(action:)과 VoidAction
 
 이렇게 전달한 액션은 RootViewModelType인 ViewModel을 거쳐 Store에 전달됩니다. 이 때 액션은 Store에 전달되기 전에 beforeDispatch(action:) 메서드를 거치게 됩니다. 이 메서드에서 특정 액션이 Store에 전달되기 전에 필요한 작업을 할 수 있습니다. [UserList](https://github.com/ReactComponentKit/UserList) 예제에서 [UserListViewModel.swift](https://github.com/ReactComponentKit/UserList/blob/master/UserListApp/UserListApp/UserListViewModel.swift)를 보면 beforeDispatch(action:) -> Action 메서드 사용 예제를 볼 수 있습니다. 
 
