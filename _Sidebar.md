@@ -35,5 +35,6 @@
  * [상태 전달](https://github.com/ReactComponentKit/ReactComponentKit/wiki/Counter-%EC%83%81%ED%83%9C-%EC%A0%84%EB%8B%AC%ED%95%98%EA%B8%B0)
 ## EmojiCollection 만들기
  * [EmojiCollection 소개](https://github.com/ReactComponentKit/ReactComponentKit/wiki/EmojiCollection-%EC%86%8C%EA%B0%9C)
+ * [EmojiHelper 정의](https://github.com/ReactComponentKit/ReactComponentKit/wiki/EmojiHelper-%EC%A0%95%EC%9D%98)
 ## UserList 만들기
 
