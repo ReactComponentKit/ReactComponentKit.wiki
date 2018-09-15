@@ -69,6 +69,8 @@ class EmojiCollectionViewController: UIViewController {
 
 버튼 3개와 UICollectionViewComponent를 사용합니다. UICollectionViewAdapter는 테이블뷰 또는 컬렉션뷰에 데이터를 주입하고 발생하는 이벤트를 위임하는 데이터소스와 델리게이트를 컨펌한 클래스입니다. UICollectionViewAdapter가 SectionModel을 주입받아 UICollectionView에 섹션헤더 및 셀을 표시합니다.
 
+버튼컴포넌트를 정의한 코드를 보면 button.action을 통해 버튼이 눌렸을 때 실행할 코드를 주입하는 것을 볼 수 있습니다. 각 버튼이 눌리면 버튼에 맞는 액션을 스토어에 보냅니다.
+
 각 컴포넌트를 화면에 배치합니다. 이 예제에서는 SnapKit을 사용했습니다. SnapKit이외의 AutoLayout 헬퍼를 사용해도 됩니다. 아니면 순수 AutoLayout를 사용해도 됩니다.
 
 ```swift
