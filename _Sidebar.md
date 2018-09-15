@@ -47,4 +47,4 @@
 
 ## UserList 만들기
  * [UserList 소개](https://github.com/ReactComponentKit/ReactComponentKit/wiki/UserList-%EC%86%8C%EA%B0%9C) 
-
+ * [User 모델 정의](https://github.com/ReactComponentKit/ReactComponentKit/wiki/User-%EB%AA%A8%EB%8D%B8-%EC%A0%95%EC%9D%98%ED%95%98%EA%B8%B0)
