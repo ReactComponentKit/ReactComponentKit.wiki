@@ -1,12 +1,5 @@
 EmojiReducer는 3개 액션을 처리하여 emoji 상태를 업데이트합니다.
 
- * AddEmojiAction
- 	* 임의 Emoji를 임의 섹션에 추가합니다. 
- * RemoveEmojiAction
- 	* 임의 섹션에서 임의 Emoji를 삭제합니다. 
- * ShuffleEmojiAction
- 	* 3개 섹션의 모든 Emoji를 임의로 섞습니다.
-
 ```swift
 import Foundation
 import BKRedux
@@ -36,5 +29,12 @@ func emojiReducer(name: String, state: State?) -> (Action) -> Observable<Reducer
     }
 }
 ``` 
+
+ * AddEmojiAction
+ 	* 임의 Emoji를 임의 섹션에 추가합니다. 
+ * RemoveEmojiAction
+ 	* 임의 섹션에서 임의 Emoji를 삭제합니다. 
+ * ShuffleEmojiAction
+ 	* 3개 섹션의 모든 Emoji를 임의로 섞습니다.
 
 emojiReducer는 액션에 따라 emoji 상태를 업데이트하여 새로운 상태를 반환합니다.
