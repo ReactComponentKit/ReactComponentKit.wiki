@@ -38,7 +38,9 @@
  * [EmojiHelper 정의](https://github.com/ReactComponentKit/ReactComponentKit/wiki/EmojiHelper-%EC%A0%95%EC%9D%98)
  * [상태 정의](https://github.com/ReactComponentKit/ReactComponentKit/wiki/EmojiCollection-%EC%83%81%ED%83%9C-%EC%A0%95%EC%9D%98%ED%95%98%EA%B8%B0)
  * [액션 정의](https://github.com/ReactComponentKit/ReactComponentKit/wiki/EmojiCollection-%EC%95%A1%EC%85%98-%EC%A0%95%EC%9D%98%ED%95%98%EA%B8%B0)
+ * [미들웨어 정의](https://github.com/ReactComponentKit/ReactComponentKit/wiki/EmojiCollection-%EB%AF%B8%EB%93%A4%EC%9B%A8%EC%96%B4-%EC%A0%95%EC%9D%98%ED%95%98%EA%B8%B0)
  * [리듀서 정의](https://github.com/ReactComponentKit/ReactComponentKit/wiki/EmojiCollection-%EB%A6%AC%EB%93%80%EC%84%9C-%EC%A0%95%EC%9D%98%ED%95%98%EA%B8%B0)
+ * [컴포넌트 정의]()
 ## UserList 만들기
  
 
