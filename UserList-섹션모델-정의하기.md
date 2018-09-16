@@ -25,4 +25,4 @@ struct UserItemModel: ItemModel {
 }
 ```
 
-UserItemModel을 정의하여 UserCardComponent와 연결하였습니다. 한가지 주목할 내용은 conentSize입니다. 현재 UITableViewCell만 지원하는 내용으로 UIViewComponent에서 지정한 크기를 사용하여 UITableViewCell의 크기를 정할 수 있습니다. UIViewComponent가 동적 크기를 갖고 텍스트 등이 많을 때 유용하게 사용할 수 있습니다. 후에 관련하여 예제를 만들어 보겠습니다.
+UserItemModel을 정의하여 UserCardComponent와 연결하였습니다. 한가지 주목할 내용은 conentSize입니다. 현재 UITableViewCell만 지원하는 내용으로 UIViewComponent에서 지정한 크기를 사용하여 UITableViewCell의 크기를 정할 수 있습니다. UIViewComponent가 동적 크기를 갖고 텍스트 등이 많을 때 유용하게 사용할 수 있습니다. 차후에 관련하여 예제를 만들어 보겠습니다.
