@@ -92,7 +92,7 @@ class EmojiBoxComponent: UIViewComponent {
 }
 ```
 
-`on(state:)` 대신에 `configure<Item>(item:)`를 통해 상태값을 전달 받습니다. 만약 Raw UIView에서도 컴포넌트로 쓰이고 TableView나 CollectionView에도 동시에 사용되는 컴포넌트를 제가할 경우에는 두 개 메서드룰 모두 구현해야 합니다. 아래처럼 컴포넌트에 쓰일 실제적인 상태를 Item에 담는 것이 좋습니다. 그리고 컴포넌트에 상태를 반영하는 함수는 하나로 만드는 것이 좋습니다.
+`on(state:)` 대신에 `configure<Item>(item:)`를 통해 상태값을 전달 받습니다. 만약 Raw UIView에서도 컴포넌트로 쓰이고 TableView나 CollectionView에도 동시에 사용되는 컴포넌트를 제작할 경우에는 두 개 메서드룰 모두 구현해야 합니다. 아래처럼 컴포넌트에 쓰일 실제적인 상태를 Item에 담는 것이 좋습니다. 그리고 컴포넌트에 상태를 반영하는 함수는 하나로 만드는 것이 좋습니다.
 
 ```swift
     ...
