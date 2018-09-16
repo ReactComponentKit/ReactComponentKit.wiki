@@ -32,7 +32,7 @@ ReactComponentKit은 UIViewController 가 각각 ViewModel을 갖고 ViewModel�
 
 **(2) :** ViewModel은 전달 받은 액션을 Store에 전달합니다. beforeDispatch(action:) 메서드를 ViewModel에서 오버라이드하여 사용하면 액션을 Store에 보내기 전에 특정 작업을 수행할 수 있습니다. 예를 들면, 비동기 액션을 실행할 때 화면을 Loading화면으로 변경하는 것등을 할 수 있습니다. 실제로 적용한 코드는 [UserList](https://github.com/ReactComponentKit/UserList) 예제에서 찾을 수 있습니다.
 
-**(3) :** Store는 현재 상태를 Middleware로 보냅니다. Store의 Redux pipeline에 등록한 여러 리덕스는 등록한 순서대로 순차적으로 실행됩니다. Middleware에서 필요시 현재 상태를 변경하여 새로운 Mutalbe State를 Reducer로 전달합니다. 
+**(3) :** Store는 현재 상태를 Middleware로 보냅니다. Store의 Redux pipeline에 등록한 여러 미들웨어는 등록한 순서대로 순차적으로 실행됩니다. Middleware에서 필요시 현재 상태를 변경하여 새로운 Mutalbe State를 Reducer로 전달합니다. 
 
 Redux pipeline에 등록한 Reducer는 RxSwift의 ConcurrentQueue에서 Concurrent하게 실행됩니다. Reducer에서 API 요청을 하는 등의 작업을 할 수 있습니다.
 
