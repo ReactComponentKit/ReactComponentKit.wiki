@@ -1,1 +1,3 @@
 ReactComponentKit is an iOS library for building UIViewControllers based on the Components. It gets ideas from React library that can build scenes using Components. Like as a pair of `<div></div>` is defined as Component in the React world, ReactComponentKit defines UIView as a Component. Using UIView as a Component, You can build scenes easily. Also, you can reuse it for making other scenes.
+
+ReactComponentKit adopted MVVM and Redux architecture for the unidirectional data flow. You can build a redux data pipeline using Middlewares, Reducers, and Postwares. They are just a pure function which takes current state and action, returns a new state. If you adopt Redux, You can divide concerns by function units. 
