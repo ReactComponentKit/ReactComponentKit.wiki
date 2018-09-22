@@ -23,7 +23,7 @@ import RxSwift
 import BKRedux
 import ReactComponentKit
 
-func makeUserListSectionModel(state: State, action: Action) -> Observable<(State)> {
+func makeUserListSectionModel(state: State, action: Action) -> Observable<State> {
     guard let userListState = state as? UserListState else { return .just(state) }
     
     let userItemModelList = userListState.users.map(UserItemModel.init)
