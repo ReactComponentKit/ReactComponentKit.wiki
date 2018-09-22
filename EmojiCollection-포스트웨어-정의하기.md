@@ -1,12 +1,14 @@
 EmojiCollection 예제는 UICollectionView를 사용하기 때문에 raw데이터를 섹션모델을 만들어주는 포스트웨어가 반드시 필요합니다. 아래와 같이 포스트웨어를 정의합니다.
 
 ```swift
+import RxSwift
 import BKRedux
 import ReactComponentKit
 
-func makeEmojiSectionModel(state: [String:State], action: Action) -> [String:State] {
-    guard let emojiGroupList = state["emoji"] as? [[String]] else { return state }
+func makeEmojiSectionModel(state: State, action: Action) -> Observable<State> {
+    guard let emojiCollectionState = state as? EmojiCollectionState else { return .just(state) }
     
+    let emojiGroupList = emojiCollectionState.emoji
     let sections = emojiGroupList.enumerated().map { (groupIndex, emojiGroup) -> DefaultSectionModel in
         
         let emojiBoxModels = emojiGroup.map({ (emoji) -> EmojiBoxModel in
@@ -21,9 +23,9 @@ func makeEmojiSectionModel(state: [String:State], action: Action) -> [String:Sta
         
     }
     
-    var newState = state
-    newState["sections"] = sections
-    return newState
+    var newState = emojiCollectionState
+    newState.sections = sections
+    return .just(newState)
 }
 ```
 
