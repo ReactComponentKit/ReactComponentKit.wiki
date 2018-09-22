@@ -1,4 +1,14 @@
-RootViewModelType인 UserListViewModel을 정의합니다.
+State프로토콜을 구현하여 UserListState를 정의합니다.
+
+```swift
+struct UserListState: State {
+    var users: [User] = []
+    var sections: [DefaultSectionModel] = []
+    var error: (Error, Action)? = nil
+}
+```
+
+RootViewModelType인 UserListViewModel을 정의하고 UserListState와 연결합니다.
 
 ```swift
 import RxSwift
@@ -14,7 +24,13 @@ enum ViewState {
     case error
 }
 
-class UserListViewModel: RootViewModelType {
+struct UserListState: State {
+    var users: [User] = []
+    var sections: [DefaultSectionModel] = []
+    var error: (Error, Action)? = nil
+}
+
+class UserListViewModel: RootViewModelType<UserListState> {
     
     let rx_viewState = BehaviorRelay<ViewState>(value: .loading)
     let rx_sections =  BehaviorRelay<[DefaultSectionModel]>(value: [])
@@ -23,11 +39,9 @@ class UserListViewModel: RootViewModelType {
         super.init()
         
         store.set(
-            state: [
-                "users": [User]()
-            ],
+            initailState: UserListState(),
             reducers: [
-                "users": usersReducer
+                StateKeyPath(\UserListState.users): usersReducer
             ],
             postwares: [
                 logToConsole,
