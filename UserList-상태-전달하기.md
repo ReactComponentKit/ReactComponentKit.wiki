@@ -1,13 +1,11 @@
 이제 UserList를 만들기 위해 필요한 모든 작업을 끝냈습니다. 다면 최종 상태를 컴포넌트에 전달해야만 화면에 컴포넌트가 그려지고 액션을 전달할 수 있을 것입니다. 이를 위해서 RootViewModeType인 UserListViewModel을 다시 살펴봅시다.
 
 ```swift
-override func on(newState: [String : State]?) {
-    if let sections = newState?["sections"] as? [DefaultSectionModel] {
-        rx_sections.accept(sections)
-    }
+override func on(newState: UserListState) {
+    rx_sections.accept(newState.sections)
     rx_viewState.accept(.list)
 }
-    
+
 override func on(error: Error, action: Action) {
     rx_viewState.accept(.error)
 }
@@ -39,7 +37,13 @@ enum ViewState {
     case error
 }
 
-class UserListViewModel: RootViewModelType {
+struct UserListState: State {
+    var users: [User] = []
+    var sections: [DefaultSectionModel] = []
+    var error: (Error, Action)? = nil
+}
+
+class UserListViewModel: RootViewModelType<UserListState> {
     
     let rx_viewState = BehaviorRelay<ViewState>(value: .loading)
     let rx_sections =  BehaviorRelay<[DefaultSectionModel]>(value: [])
@@ -48,11 +52,9 @@ class UserListViewModel: RootViewModelType {
         super.init()
         
         store.set(
-            state: [
-                "users": [User]()
-            ],
+            initailState: UserListState(),
             reducers: [
-                "users": usersReducer
+                StateKeyPath(\UserListState.users): usersReducer
             ],
             postwares: [
                 logToConsole,
@@ -72,10 +74,8 @@ class UserListViewModel: RootViewModelType {
         return action
     }
     
-    override func on(newState: [String : State]?) {
-        if let sections = newState?["sections"] as? [DefaultSectionModel] {
-            rx_sections.accept(sections)
-        }
+    override func on(newState: UserListState) {
+        rx_sections.accept(newState.sections)
         rx_viewState.accept(.list)
     }
     
@@ -86,8 +86,8 @@ class UserListViewModel: RootViewModelType {
     
     func newUser() -> User {
         var id: Int = 0
-        if let users = store.state["users"] as? [User] {
-            id = users.count + 1
+        if let userListState = store.state as? UserListState {
+            id = userListState.users.count + 1
         }
         
         let name = "\(Faker().name.firstName()) \(Faker().name.lastName())"
