@@ -29,4 +29,4 @@ func makeEmojiSectionModel(state: State, action: Action) -> Observable<State> {
 }
 ```
 
-`emoji`상태로 가지고 있던 2차원 배열인 [[String]]을 각 Emoji섹션모델로 만들어줍니다. 위 코드에서 DefaultSectionModel은 SectionModel 프로토콜을 디폴트로 정의한 구현체입니다. 물론 SectionModel을 구현해 커스텀 SectionModel을 정의해 사용해도 됩니다.
+`emoji`상태로 가지고 있던 2차원 배열인 `[[String]]`을 각 Emoji섹션모델로 만들어줍니다. 위 코드에서 DefaultSectionModel은 SectionModel 프로토콜을 디폴트로 정의한 구현체입니다. 물론 SectionModel을 구현해 커스텀 SectionModel을 정의해 사용해도 됩니다.
