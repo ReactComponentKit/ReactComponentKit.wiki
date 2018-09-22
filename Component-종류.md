@@ -96,9 +96,9 @@ class EmojiBoxComponent: UIViewComponent {
 
 ```swift
     ...
-    override func on(state: [String : State]?) {
-        guard let emoji = state?["emoji"] as? String else { return }
-        apply(emoji: emoji)
+    override func on(state: State) {
+        guard let emojiCollectionState = state as? EmojiCollectionState else { return }
+        apply(emoji: emojiCollectionState.emoji)
     }
     override func configure<Item>(item: Item) {
         guard let emojiModel = item as? EmojiBoxModel else { return }
