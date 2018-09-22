@@ -1,27 +1,31 @@
-RootViewModelType인 EmojiCollectionViewModel을 생성하고 store를 통해서 상태를 정의합니다.
+State프로토콜을 구현하여 EmojiCollectionState를 정의합니다.
 
 ```swift
-class EmojiCollectionViewModel: RootViewModelType {
+struct EmojiCollectionState: State {
+    var emoji: [[String]] = [[], [], []]
+    var sections: [SectionModel] = []
+    var error: (Error, Action)? = nil
+}
+```
+
+RootViewModelType인 EmojiCollectionViewModel을 생성하고 EmojiCollectionState와 연결합니다.
+
+```swift
+class EmojiCollectionViewModel: RootViewModelType<EmojiCollectionState> {
     
     private var emojiGroupList: [[String]]? = nil
-    let rx_sections =  BehaviorRelay<[DefaultSectionModel]>(value: [])
+    let rx_sections =  BehaviorRelay<[SectionModel]>(value: [])
     
     override init() {
         super.init()
         
         store.set(
-            state: [
-                "emoji": [
-                    [String](),
-                    [String](),
-                    [String]()
-                ]
-            ],
-            reducers: [
-                "emoji": emojiReducer
-            ],
+            initailState: EmojiCollectionState(),
             middlewares: [
                 logToConsole
+            ],
+            reducers: [
+                StateKeyPath(\EmojiCollectionState.emoji): emojiReducer
             ],
             postwares: [
                 makeEmojiSectionModel
