@@ -43,7 +43,7 @@ class UserListViewModel: RootViewModelType<UserListState> {
                 StateKeyPath(\UserListState.items): itemsReducer,
                 StateKeyPath(\UserListState.imageUrls): imageUrlsReducer,
                 StateKeyPath(\UserListState.users): usersReducer,
-                StateKeyPath(\UserListState. currentIndex): currentIndexReducer,
+                StateKeyPath(\UserListState.currentIndex): currentIndexReducer,
             ],
             middlewares: [
                 logToServer            
@@ -85,7 +85,7 @@ class UserListViewModel: RootViewModelType {
                 StateKeyPath(\UserListState.items): itemsReducer,
                 StateKeyPath(\UserListState.imageUrls): imageUrlsReducer,
                 StateKeyPath(\UserListState.users): usersReducer,
-                StateKeyPath(\UserListState. currentIndex): currentIndexReducer
+                StateKeyPath(\UserListState.currentIndex): currentIndexReducer
             ]
        )
     }
