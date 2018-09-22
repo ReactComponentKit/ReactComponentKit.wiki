@@ -24,18 +24,20 @@ import Foundation
 import BKRedux
 import RxSwift
 
-func countReducer(name: String, state: State?) -> (Action) -> Observable<ReducerResult> {
+func countReducer<S>(name: StateKeyPath<S>, state: StateValue?) -> (Action) -> Observable<(StateKeyPath<S>, StateValue?)> {
     return { action in
-
-        ...
-                
+        guard let prevState = state as? Int else { return Observable.just((name, 0)) }
+        
+        var newState = prevState
+        
         switch action {
         case let increment as IncrementAction:
             newState += increment.payload
-        ...
+            ...
         }
         
-        return Observable.just(ReducerResult(name: name, result: newState))
+        return Observable.just((name, newState))
+        
     }
 }
 ```
