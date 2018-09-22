@@ -1,6 +1,6 @@
 ReactComponentKit은 UITableView와 UICollectionView를 쉽게 사용하기 위해 SectionModel 및 ItemModel을 정의하여 사용합니다. ReactComponentKit에서 새롭게 정의한 UIViewComponent를 UITableView와 UICollectionView에서도 쉽게 사용할 수 있습니다. 그리고 서로 다른 종류의 Cell도 아주 쉽게 사용할 수 있습니다.
 
-#### SectionModel
+## SectionModel
 
 SectionModel(이하 섹션모델)은 UITableView나 UICollectionView에서 하나의 섹션을 나타내는 모델입니다. 섹션모델은 아래와 같이 구성됩니다.
 
@@ -36,7 +36,7 @@ public class DefaultSectionModel: SectionModel {
 
 `DefaultSectionModel`은 섹션헤더, 푸터 그리고 아이템들을 담을 수 있습니다. 그리고 섹션의 Inset과 컬렉션뷰에서 사용할 수 있는 줄간격 및 아이템 간격을 설정할 수 있습니다.
 
-#### SectionHeaderModel, SectionFooterModel
+## SectionHeaderModel, SectionFooterModel
 
 SectionHeaderModel, SectionFooterModel은 섹션 헤더와 푸터를 표시하는 프로토콜입니다. 
 
@@ -77,7 +77,7 @@ struct EmojiSectionHeaderModel: SectionHeaderModel {
 
 사용할 UIViewComponent는 EmojiSectionHeaderComponent이고 크기는 화면 폭에 높이 36포인트임을 설정했습니다.
 
-#### ItemModel
+## ItemModel
 
 ItemModel(이하 아이템모델)은 섹션모델에 담기는 아이템을 나타내는 모델입니다. ItemModel도 아주 간단합니다.
 
@@ -124,7 +124,7 @@ struct EmojiBoxModel: ItemModel {
 
 여러 타입의 ItemModel을 정의하여 사용하면 하나의 섹션 내에서 서로 다른 뷰를 가진 셀을 쉽게 사용할 수 있습니다.
 
-#### SectionModel 만들고 사용하기
+## SectionModel 만들고 사용하기
 
 ReactComponentKit에서 섹션모델은 주로 Postware에서 만들어집니다. 아래는 [EmojiCollection](https://github.com/ReactComponentKit/EmojiCollection)예제에서 섹션모델을 만드는 Postware입니다.
 
