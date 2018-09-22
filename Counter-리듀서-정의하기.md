@@ -1,4 +1,4 @@
-CounterReducer는 IncrementAction과 DecrementAction을 처리하여 count 상태를 업데이트합니다.
+CountReducer는 IncrementAction과 DecrementAction을 처리하여 count 상태를 업데이트합니다.
 
 ```swift
 import Foundation
