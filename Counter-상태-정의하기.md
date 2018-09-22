@@ -1,21 +1,34 @@
-RootViewModelType인 CounterViewModel을 생성하고 store를 통해서 상태를 정의합니다.
+State 프로토콜을 구현하여 CounterState를 정의합니다.
+```swift
+struct CounterState: State {
+    var count: Int = 0
+    var error: (Error, Action)? = nil
+}
+```
+
+그리고 RootViewModelType인 CounterViewModel을 생성하고 CounterState와 연결합니다.
 
 ```swift
 import Foundation
 import ReactComponentKit
 import BKRedux
 
-class CounterViewModel: RootViewModelType {
+struct CounterState: State {
+    var count: Int = 0
+    var error: (Error, Action)? = nil
+}
+
+class CounterViewModel: RootViewModelType<CounterState> {
     override init() {
         super.init()
         store.set(
-            state: [
-                "count": 0
-            ],
+            initailState: CounterState(),
             reducers: [
-                "count": countReducer
+                StateKeyPath(\CounterState.count): countReducer
             ])
-    }    
+    }
+    
+    ...
 }
 ```
 
