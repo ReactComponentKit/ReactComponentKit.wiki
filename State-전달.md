@@ -5,7 +5,7 @@
 위 그림에서 Redux 파이프라인을 거쳐 생성된 새로운 상태는 Store에 전달(4)되고 다시 ViewModel로 전달(5)됩니다. ViewModel은 아래 메서드를 통해서 상태를 전달 받습니다.
 
 ```swift
-override func on(newState: State) {
+open func on(newState: State) {
     ...
 }
 ```
