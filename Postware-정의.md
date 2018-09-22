@@ -4,10 +4,11 @@ Postware(이하 포스트웨어)는 한 가지 차이점을 제외하곤 미들�
 
 ```swift
 import BKRedux
+import RxSwift
 
-func logToConsole(state: [String:State], action: Action) -> [String:State] {
+func logToConsole(state: State, action: Action) -> Observable<State> {
     print("[## LOGGING ##] action: \(String(describing: action)) :: state: \(state)")
-    return state
+    return .just(state)
 }
 ```
 
@@ -18,18 +19,25 @@ func logToConsole(state: [String:State], action: Action) -> [String:State] {
 UITableViewComponent와 UICollectionViewComponent는 섹션모델과 아이템모델을 정의하고 해당 모델을 바탕으로 셀을 생성합니다. 따라서 아래와 같이 현재 상태에서 섹션 모델을 만들어주는 과정이 꼭 필요합니다.
 
 ```swift
+import RxSwift
 import BKRedux
 import ReactComponentKit
 
-func makeUserListSectionModel(state: [String:State], action: Action) -> [String:State] {
-    guard let userList = state["users"] as? [User] else { return state }
+func makeUserListSectionModel(state: State, action: Action) -> Observable<(State)> {
+    guard let userListState = state as? UserListState else { return .just(state) }
     
-    let userItemModelList = userList.map(UserItemModel.init)
+    let userItemModelList = userListState.users.map(UserItemModel.init)
     let section = DefaultSectionModel(items: userItemModelList)
     
-    var newState = state
-    newState["sections"] = [section]
-    return newState
+    var newState = userListState
+    newState.sections = [section]
+    
+    newState.sections.forEach { (sectionModel) in
+        sectionModel.items.forEach({ (item) in
+            print("[## item \(item)")
+        })
+    }
+    return .just(newState)
 }
 ```
 
@@ -39,18 +47,21 @@ UITableViewComponent와 UICollectionViewComponent는 섹션모델과 아이템�
 
 ```swift
 import Foundation
+import RxSwift
 
-func cachePostware(state: [String:State], action: Action) -> [String:State] {
-    
-    if let count = state["count"] as? Int {
-        UserDefaults.standard.set(count, forKey: "count")
+func cachePostware(state: State, action: Action) -> Observable<State> {
+    return Single.create(subscribe: { (single) -> Disposable in
+        guard let mystate = state as? MyState else {
+            single(.success(state))
+            return Disposables.create()
+        }
+        
+        UserDefaults.standard.set(mystate.count, forKey: "count")
         UserDefaults.standard.synchronize()
-    }
-    
-    return state
+        single(.success(mystate))
+        
+        return Disposables.create()
+    }).asObservable()
 }
 ```
-
-sync 함수처럼 보이지만 미들웨어처럼 백그라운드 스레드에서 async로 실행됩니다. 
-
-Postware까지 거치게 되면 최종적인 새로운 상태가 만들어집니다. 이 상태는 Store로 전달되고 Store는 RootViewModelType인 ViewModel로 새로운 상태를 전달합니다.
+모든 포스트웨어는 백그라운드에서 비동기로 등록된 순서대로 실행됩니다. 포스트웨어까지 거치게 되면 최종적인 새로운 상태가 만들어집니다. 이 상태는 Store로 전달되고 Store는 RootViewModelType인 ViewModel로 새로운 상태를 전달합니다.
