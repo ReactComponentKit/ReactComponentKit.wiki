@@ -31,6 +31,7 @@ class EmojiCollectionViewModel: RootViewModelType<EmojiCollectionState> {
                 makeEmojiSectionModel
             ])
     }
+    ...
 }
 ```
 
