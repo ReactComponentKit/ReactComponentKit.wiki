@@ -91,7 +91,7 @@ public typealias Reducer<S: State> = (StateKeyPath<S>, StateValue?) -> (Action) 
 
 그 다음 `(Action) -> Observable<(StateKeyPath<S>, StateValue?)>`를 반환합니다. Action(액션)을 받아 `Observable<(StateKeyPath<S>, StateValue?)>`를 반환하는 커링 함수입니다. 리듀서를 Concurrent Queue에서 실행할 때까지 계산을 늦추기 위해서 커링을 사용하였습니다.
 
-리듀서에서 변경한 새로운 상태는 (StateKeyPath<S>, StateValue?) 튜플로 담아 반환합니다. `StateKeyPath<S>`에는 리듀서로 전달된 상태구조체의 키패스를 그대로 전달해야 합니다. `StateValue?`에는 변경된 상태값을 담습니다.
+리듀서에서 변경한 새로운 상태는 `(StateKeyPath<S>, StateValue?)` 튜플로 담아 반환합니다. `StateKeyPath<S>`에는 리듀서로 전달된 상태구조체의 키패스를 그대로 전달해야 합니다. `StateValue?`에는 변경된 상태값을 담습니다.
 
 다시 리듀서 시그니처를 보겠습니다.
 
