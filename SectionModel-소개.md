@@ -129,12 +129,14 @@ struct EmojiBoxModel: ItemModel {
 ReactComponentKit에서 섹션모델은 주로 Postware에서 만들어집니다. 아래는 [EmojiCollection](https://github.com/ReactComponentKit/EmojiCollection)예제에서 섹션모델을 만드는 Postware입니다.
 
 ```swift
+import RxSwift
 import BKRedux
 import ReactComponentKit
 
-func makeEmojiSectionModel(state: [String:State], action: Action) -> [String:State] {
-    guard let emojiGroupList = state["emoji"] as? [[String]] else { return state }
+func makeEmojiSectionModel(state: State, action: Action) -> Observable<State> {
+    guard let emojiCollectionState = state as? EmojiCollectionState else { return .just(state) }
     
+    let emojiGroupList = emojiCollectionState.emoji
     let sections = emojiGroupList.enumerated().map { (groupIndex, emojiGroup) -> DefaultSectionModel in
         
         let emojiBoxModels = emojiGroup.map({ (emoji) -> EmojiBoxModel in
@@ -149,9 +151,9 @@ func makeEmojiSectionModel(state: [String:State], action: Action) -> [String:Sta
         
     }
     
-    var newState = state
-    newState["sections"] = sections
-    return newState
+    var newState = emojiCollectionState
+    newState.sections = sections
+    return .just(newState)
 }
 ```
 
@@ -211,11 +213,11 @@ extension EmojiCollectionViewController {
 }
 ```
 
-#### 컴포넌트 등록하기
+## 컴포넌트 등록하기
 
 UITableView나 UICollectionView에서 사용할 UIViewComponent는 위 코드의 `setupEmojiCollectionView()`처럼 반드시 UITableView나 UICollectionView에 등록해 줘야합니다.
 
-#### 셀의 크기
+## 셀의 크기
 
 ReactComponentKit에서 셀의 크기는 섹션모델 및 아이템모델의 contentSize를 통해서 설정됩니다. 단 UITableView는 섹션모델 및 아이템 모델에 정의한 contentSize를 사용하지 않고 UIViewComponent에서 재정의할 수 있는 contentSize를 사용할 수 있습니다. 텍스트가 많거나 높이가 유동적인 셀을 만들어야 할 때 사용하면 유용합니다.
 
@@ -248,12 +250,7 @@ class TodoSectionComponent: UIViewComponent {
         }
         self.backgroundColor = UIColor.brown
     }
-    
-    override func on(state: [String:State]?) {
-        guard let text = state?["sectionTitle"] as? String else { return }
-        label.text = text
-    }
-    
+        
     override func configure<Item>(item: Item) {
         if let sectionHeader = item as? TodoSectionHeaderModel {
             label.text = sectionHeader.title
