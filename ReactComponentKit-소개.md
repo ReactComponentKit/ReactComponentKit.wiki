@@ -1,6 +1,6 @@
 ReactComponentKit은 컴포넌트를 기반으로 UIViewController를 쉽게 작성하고 관리할 수 있게 도와주는 iOS 라이브러리입니다. 컴포넌트를 바탕으로 화면을 구성하는 [React](https://reactjs.org/) 라이브러리에서 아이디어를 얻었습니다. React 라이브러리가 한 쌍의 `<div></div>`를 컴포넌트로 정의하듯이 ReactComponentKit은 UIView를 하나의 컴포넌트로 정의합니다. 여러 컴포넌트를 만들고 재사용하여 다양한 화면을 쉽게 만들고 관리할 수 있습니다.
 
-또한 React 세계에서 상태와 단방향 데이터 흐름을 위해서 Redux를 사용하듯이 ReactComponentKit도 Redux를 사용하여 UIViewController의 상태와 단방향 데이터 흐름을 지원합니다. 함수 단위로 Middleware, Reducer 그리고 Postware를 사용하여 Redux의 데이터 파이프라인을 구성할 수 있습니다. Redux를 사용하여 복잡한 기능을 함수 단위로 잘게 나눌 수 있습니다. 그리고 작성한 함수는 재사용 가능하여 또 다른 UIViewController를 위한 Redux 데이터 파이프라인을 만들 때 사용할 수 있습니다. 함수 단위로 기능을 잘게 나누면 코드를 최대한 짧게 작성할 수 있어서 유지보수도 쉽게 할 수 있습니다.
+또한 React 세계에서 상태를 한 곳에서 관리하고 단방향 데이터 흐름을 위해서 Redux를 사용하듯이 ReactComponentKit도 Redux를 사용하여 UIViewController의 상태와 단방향 데이터 흐름을 지원합니다. 함수 단위로 Middleware, Reducer 그리고 Postware를 사용하여 Redux의 데이터 파이프라인을 구성할 수 있습니다. Redux를 사용하여 복잡한 기능을 함수 단위로 잘게 나눌 수 있습니다. 그리고 작성한 함수는 재사용 가능하여 또 다른 UIViewController를 위한 Redux 데이터 파이프라인을 만들 때 사용할 수 있습니다. 함수 단위로 기능을 잘게 나누면 코드를 최대한 짧게 작성할 수 있어서 유지보수도 쉽게 할 수 있습니다.
 
 ReactComponentKit은 React와 달리 MVVM을 같이 사용합니다. React는 아래처럼 `<RootComponent />` 가 모든 하위 컴포넌트를 포함하고 있는 구조입니다. RootComponent에서 변경된 상태나 props가 하위 컴포넌트로 전달되고 전달되는 방식입니다. `<Redux />`를 적용하더라도 global한 Redux 스토어를 사용하여 RootComponent 를 감싸고 있습니다.
 
