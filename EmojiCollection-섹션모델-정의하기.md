@@ -5,8 +5,11 @@ SectionModel은 UITableView 또는 UICollectionView 와 UIViewComponent를 연�
 ```swift
 import ReactComponentKit
 
-struct EmojiSectionHeaderModel: SectionHeaderModel {
-    
+struct EmojiSectionHeaderModel: ItemModel {
+    var id: Int {
+        return title.hashValue
+    }
+
     var componentClass: UIViewComponent.Type {
         return EmojiSectionHeaderComponent.self
     }
