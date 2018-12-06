@@ -13,20 +13,20 @@ SectionModel(이하 섹션모델)은 UITableView나 UICollectionView에서 하�
 [섹션푸터]
 ```
 
-위처럼 하나의 섹션을 정의하기 위해 SectionModel 프로토콜을 사용합니다. 이 프로토콜을 디폴트로 구현한 `DefaultSectionModel`클래스를 사용하면 위 내용을 아주 쉽게 표현할 수 있습니다. 
+위처럼 하나의 섹션을 정의하기 위해 SectionModel 프로토콜을 사용합니다. 이 프로토콜을 디폴트로 구현한 `DefaultSectionModel`클래스를 사용하면 위 내용을 아주 쉽게 표현할 수 있습니다. 위 구조에서 `섹션헤더`와 `섹션푸터`도 모두 ItemModel을 사용합니다.
 
 ```swift
 public class DefaultSectionModel: SectionModel {
     public var items: [ItemModel]
     
-    public var header: SectionHeaderModel?
-    public var footer: SectionFooterModel?
+    public var header: ItemModel?
+    public var footer: ItemModel?
     
     public var inset: UIEdgeInsets = .zero
     public var minimumLineSpacing: CGFloat = 0
     public var minimumInteritemSpacing: CGFloat  = 0
     
-    public required init(items: [ItemModel], header: SectionHeaderModel? = nil, footer: SectionFooterModel? = nil) {
+    public required init(items: [ItemModel], header: ItemModel? = nil, footer: ItemModel? = nil) {
         self.items = items
         self.header = header
         self.footer = footer
@@ -36,28 +36,17 @@ public class DefaultSectionModel: SectionModel {
 
 `DefaultSectionModel`은 섹션헤더, 푸터 그리고 아이템들을 담을 수 있습니다. 그리고 섹션의 Inset과 컬렉션뷰에서 사용할 수 있는 줄간격 및 아이템 간격을 설정할 수 있습니다.
 
-## SectionHeaderModel, SectionFooterModel
+## 섹션 헤더와 푸터
 
-SectionHeaderModel, SectionFooterModel은 섹션 헤더와 푸터를 표시하는 프로토콜입니다. 
-
-```swift
-import Foundation
-
-public protocol SectionHeaderModel: UIViewComponentClassProvider, ContentSizeProvider {
-
-}
-
-public protocol SectionFooterModel: UIViewComponentClassProvider, ContentSizeProvider {
-
-}
-```
-
-어떤 UIViewComponent를 사용할지와 크기 정보를 제공합니다. 아래는 [EmojiCollection](https://github.com/ReactComponentKit/EmojiCollection)예제에서 SectionHeaderModel을 사용하는 코드입니다.
+섹션헤더와 푸터 모두 ItemModel을 사용합니다. 어떤 UIViewComponent를 사용할지와 크기 정보를 제공합니다. 아래는 [EmojiCollection](https://github.com/ReactComponentKit/EmojiCollection)예제에서 SectionHeaderModel을 사용하는 코드입니다.
 
 ```swift
 import ReactComponentKit
 
-struct EmojiSectionHeaderModel: SectionHeaderModel {
+struct EmojiSectionHeaderModel: ItemModel {
+    var id: Int {
+        return title.hashValue
+    }
     
     var componentClass: UIViewComponent.Type {
         return EmojiSectionHeaderComponent.self
