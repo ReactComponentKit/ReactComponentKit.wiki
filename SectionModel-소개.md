@@ -38,7 +38,7 @@ public class DefaultSectionModel: SectionModel {
 
 ## 섹션 헤더와 푸터
 
-섹션헤더와 푸터 모두 ItemModel을 사용합니다. 어떤 UIViewComponent를 사용할지와 크기 정보를 제공합니다. 아래는 [EmojiCollection](https://github.com/ReactComponentKit/EmojiCollection)예제에서 SectionHeaderModel을 사용하는 코드입니다.
+섹션헤더와 푸터 모두 ItemModel을 사용합니다. ReactComponentKit 0.3.2까지는 SectionHeaderModel과 SectionFooterModel이 따로 있었지만 0.3.3 부터는 ItemModel로 통일하였습니다. 어떤 컴포넌트가 섹션 헤더 또는 푸터로도 사용될 수 있고 때로는 아이템으로도 사용될 수 있기 때문입니다. 이럴 때 0.3.2에서는 섹션 헤더 또는 푸터용 모델과 아이템용 모델을 따로 만들어야 했지만 0.3.3부터는 하나만 만들어도 됩니다. 어떤 UIViewComponent를 사용할지와 크기 정보를 제공합니다. 아래는 [EmojiCollection](https://github.com/ReactComponentKit/EmojiCollection)예제에서 SectionHeaderModel을 사용하는 코드입니다.
 
 ```swift
 import ReactComponentKit
